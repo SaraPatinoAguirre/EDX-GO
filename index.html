@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDX GO — Galaxia Excelencia</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Para uso 100% sin internet, descarga estos dos archivos en assets/js/ -->
+  <script src="assets/js/jspdf.umd.min.js" defer></script>
+  <script src="assets/js/xlsx.full.min.js" defer></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Menú lateral izquierdo: Ruta de navegación -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">🚀</span>
+        <div>
+          <h1>EDX GO</h1>
+          <p>Galaxia Excelencia</p>
+        </div>
+      </div>
+
+      <div class="week-tabs" id="week-tabs"></div>
+
+      <div class="sidebar-label">Recorrido de la misión</div>
+      <nav class="step-list" id="step-list"></nav>
+
+      <button class="btn-reset" onclick="resetProgress()">Reiniciar avance</button>
+    </aside>
+
+    <!-- Área principal -->
+    <main class="main-stage">
+      <!-- Barra superior -->
+      <header class="topbar">
+        <button class="btn-ghost" onclick="goHome()">← Inicio</button>
+        <div class="global-progress">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span id="progress-text">0% completado</span>
+        </div>
+      </header>
+
+      <!-- Escenario central -->
+      <section class="content-card" id="stage-content"></section>
+
+      <!-- Navegación inferior -->
+      <footer class="bottom-nav">
+        <button class="btn-secondary" id="btn-prev" onclick="prevStep()">← Anterior</button>
+        <span class="step-indicator" id="step-indicator">Día 1 de 20</span>
+        <button class="btn-primary" id="btn-next" onclick="nextStep()">Siguiente →</button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
