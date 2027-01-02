@@ -93,135 +93,56 @@ const PLAN_DAYS = [
   }
 ];
 
-const reflexion5PorQues = {
-  niveles: [
-    {
-      pregunta: "1. ¿Por qué dejé esa tarea o pendiente para última hora?",
-      opciones: [
-        "Porque sentía que todavía tenía tiempo de sobra.",
-        "Porque me daba pereza o cansancio empezarla.",
-        "Porque no sabía exactamente por dónde arrancar."
-      ],
-      placeholder: "Escribe tu propia razón (ej. me interrumpieron varias veces...)"
-    },
-    {
-      pregunta: "2. ¿Y por qué pasó eso en ese momento?",
-      opciones: [
-        "Porque me distraje con otras cosas más fáciles o rápidas.",
-        "Porque subestimé cuánto tiempo me iba a tomar.",
-        "Porque tenía miedo de no hacerlo perfecto a la primera."
-      ],
-      placeholder: "Profundiza un poco más con tus propias palabras..."
-    },
-    {
-      pregunta: "3. Si vamos más hondo, ¿por qué se repite ese patrón?",
-      opciones: [
-        "Porque no suelo dividir las tareas grandes en pasos pequeños.",
-        "Porque acumulo varias responsabilidades sin priorizar.",
-        "Porque espero 'sentir motivación' para empezar en vez de crear el hábito."
-      ],
-      placeholder: "Describe el patrón que notas en ti..."
-    },
-    {
-      pregunta: "4. ¿Qué necesidad humana hay detrás de eso?",
-      opciones: [
-        "Evitar la incomodidad o el estrés inicial de la tarea.",
-        "Buscar alivio rápido o descanso inmediato.",
-        "Protegerme de equivocarme o ser juzgado(a)."
-      ],
-      placeholder: "¿Qué estabas buscando sentir o evitar en el fondo?"
-    },
-    {
-      pregunta: "5. Entonces, ¿cuál es mi causa raíz y mi micro-acción de hoy?",
-      opciones: [
-        "Falta de claridad → Dividiré el próximo reto en 1 primer paso de 5 minutos.",
-        "Agotamiento → Cuidaré mejor mis pausas y prioridades antes de saturarme.",
-        "Autoexigencia → Empezaré con un borrador imperfecto y luego lo mejoro."
-      ],
-      placeholder: "Escribe tu causa raíz y una acción pequeña para probar hoy..."
-    }
-  ],
-  cierre:
-    "Esta reflexión es solo para ti (no se califica ni se guarda). En Excelencia de la Experiencia (EDX) aplicamos la misma lógica: excavar más allá del síntoma para encontrar el origen real del proceso, no culpables."
+const EXTRA_ACTIVITIES = {
+  d4: {
+    type: "mini-quiz",
+    title: "Quiz rápido del SGI (5 preguntas)",
+    questions: [
+      { q: "¿Qué es una acción de mejora?", opts: ["a. Acción de mitigar las causas de una no conformidad u otra situación potencial no deseada.", "b. Acción de eliminar la causa de una no conformidad y evitar que vuelva a ocurrir.", "c. Acción para mejorar y aprovechar las oportunidades presentes que permita fortalecer los procesos y mejores resultados."], c: 2 },
+      { q: "¿Qué es el SGI?", opts: ["a. Una herramienta que nos ayuda a centralizar los procesos para lograr la mejora continua.", "b. Una herramienta que nos ha permitido descentralizar los procesos para que cada uno sea independiente.", "c. Una herramienta exclusiva para el uso administrativo orientada principalmente a la gestión de recursos."], c: 0 },
+      { q: "¿En qué normas contamos con certificación?", opts: ["a. ISO 9001, ISO 31000, ISO 27001, GMD, ISO 45001", "b. ISO 9001, PCI DSS, ISO 27001, ISO 45001", "c. ISO 9001, ISO 19011, ISO 27001, COPC GMD ISO 45001"], c: 1 },
+      { q: "¿Cuál es la importancia del SGI?", opts: ["a. Garantizar que los procesos logren los resultados esperados y adopten las mejores prácticas del mercado, facilitando cumplir con regulaciones legales y mejorar continuamente.", "b. Solo mejorar los procesos internos.", "c. Reducir costos y adoptar un modelo de excelencia supervisado por múltiples faros para cada sistema."], c: 0 },
+      { q: "¿Cómo puedes contribuir a la mejora continua del SGI?", opts: ["a. Aplicar de forma nula o parcial las mejores prácticas documentadas en el proceso.", "b. Ignorando tus responsabilidades asignadas dentro del sistema.", "c. Participando activamente en el cumplimiento de los procesos e identificando oportunidades de mejora para la organización."], c: 2 }
+    ]
+  },
+  d10: {
+    type: "casos",
+    title: "Práctica: Clasifica el tipo de error",
+    items: [
+      { caso: "1. El usuario no recibe información correcta durante la interacción.", opts: ["Error No Crítico", "Error Crítico de Usuario", "Error Crítico de Negocio"], c: 1, ok: "¡Muy bien! Es Crítico de Usuario porque afecta directamente la experiencia y solución del usuario final.", err: "Ojo: al entregar información incorrecta, se impacta directamente al usuario final (Error Crítico de Usuario)." },
+      { caso: "2. El Creador de Experiencia no escala de manera correcta el caso, así que el usuario recibirá respuesta después de que Back Office reclasifique la gestión.", opts: ["Error No Crítico", "Error Crítico de Usuario", "Error Crítico de Negocio"], c: 2, ok: "¡Muy bien! Es Crítico de Negocio dado que la operación deberá asumir un reproceso adicional que se pudo evitar.", err: "Revisa el impacto: aquí se genera un reproceso operativo para Back Office (Error Crítico de Negocio)." },
+      { caso: "3. El Creador de Experiencia saluda de forma muy amable, pero 5 segundos después del tiempo que pide el cliente corporativo.", opts: ["Error No Crítico", "Error Crítico de Usuario", "Error Crítico de Negocio"], c: 0, ok: "¡Muy bien! Es un Error No Crítico. Debemos cuidar este indicador para evitar que escale a un problema mayor.", err: "No vuelve defectuosa toda la transacción; al ser un tema de oportunidad en el saludo, es un Error No Crítico." },
+      { caso: "4. El Creador de Experiencia no proyecta disposición ni interés para atender la solicitud del usuario.", opts: ["Error No Crítico", "Error Crítico de Usuario", "Error Crítico de Negocio"], c: 1, ok: "¡Muy bien! Es fundamental garantizar que los creadores proyecten disponibilidad y respeto hacia nuestros usuarios.", err: "La falta de disposición afecta directamente la experiencia del usuario final (Error Crítico de Usuario)." }
+    ]
+  },
+  d12: {
+    type: "orden",
+    title: "Práctica: Ordena los 5 pasos de una calibración exitosa",
+    pasos: [
+      { id: 1, texto: "Seleccionar un número impar de interacciones (máx. 24 h de antigüedad) y enviar la citación mínimo 3 días hábiles antes." },
+      { id: 2, texto: "Evaluar previamente todas las interacciones en el formato PASA / NO PASA y enviarlo máximo 24 h hábiles antes de la sesión." },
+      { id: 3, texto: "Ingresar 5 min antes, verificar quórum (tolerancia 10 min), socializar diferencias y llegar a un consenso." },
+      { id: 4, texto: "Cerrar el espacio definiendo acuerdos, pendientes y responsables con todos los asistentes." },
+      { id: 5, texto: "Dentro de las 24 h hábiles siguientes: diligenciar asistencia, informe PASA / NO PASA y publicar el acta en red." }
+    ]
+  },
+  d15: {
+    type: "checklist",
+    title: "Checklist de 8 puntos: Informe de Causa Raíz",
+    items: [
+      "Objetivo: Define claramente el propósito del informe y el indicador o situación a analizar.",
+      "Muestra: Incluye el total de la muestra evaluada tanto en porcentaje (%) como en cantidad.",
+      "Contexto: Explica brevemente el panorama general, periodo evaluado y alcance del análisis.",
+      "Hallazgos: Presenta los datos clave y las tendencias identificadas de forma objetiva.",
+      "Análisis cualitativo: Profundiza en el porqué de los hallazgos (más allá de los números).",
+      "Conclusión: Resume de manera concreta la causa raíz principal identificada.",
+      "Propuesta: Plantea acciones viables, responsables y propuestas tecnológicas en la medida de lo posible.",
+      "Imagen corporativa: Verifica el uso de logos y colores corporativos acordes a Emtelco y al cliente."
+    ]
+  }
 };
 
-let pasoActualReflexion = 0;
-let respuestasReflexion = [];
-
-function renderReflexion() {
-  const contenedor = document.getElementById("reflexion-contenido");
-  const progreso = document.getElementById("reflexion-progreso");
-  if (!contenedor || !progreso) return;
-
-  if (pasoActualReflexion < reflexion5PorQues.niveles.length) {
-    const actual = reflexion5PorQues.niveles[pasoActualReflexion];
-    progreso.textContent = `Paso ${pasoActualReflexion + 1} de ${reflexion5PorQues.niveles.length}`;
-
-    contenedor.innerHTML = `
-      <h4>${actual.pregunta}</h4>
-      <div class="reflexion-opciones">
-        ${actual.opciones
-          .map(
-            (op, idx) =>
-              `<button type="button" class="reflexion-btn-opcion" data-idx="${idx}">${op}</button>`
-          )
-          .join("")}
-      </div>
-      <div class="reflexion-custom">
-        <label for="reflexion-input">O escribe tu propia respuesta:</label>
-        <textarea id="reflexion-input" placeholder="${actual.placeholder}"></textarea>
-        <button type="button" id="reflexion-guardar" class="reflexion-btn-primary">
-          Usar mi respuesta →
-        </button>
-      </div>
-    `;
-
-    contenedor.querySelectorAll(".reflexion-btn-opcion").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.getAttribute("data-idx"));
-        avanzarReflexion(actual.pregunta, actual.opciones[idx]);
-      });
-    });
-
-    document.getElementById("reflexion-guardar").addEventListener("click", () => {
-      const texto = document.getElementById("reflexion-input").value.trim();
-      if (!texto) return;
-      avanzarReflexion(actual.pregunta, texto);
-    });
-  } else {
-    progreso.textContent = "Reflexión completada ✨";
-    contenedor.innerHTML = `
-      <h4>Tu Espejo de Causa Raíz</h4>
-      <ul class="reflexion-resumen-lista">
-        ${respuestasReflexion
-          .map(
-            (item) => `<li><strong>${item.pregunta}</strong><br>${item.respuesta}</li>`
-          )
-          .join("")}
-      </ul>
-      <div class="reflexion-cierre">${reflexion5PorQues.cierre}</div>
-      <div style="margin-top: 14px; text-align: right;">
-        <button type="button" id="reflexion-reiniciar" class="reflexion-btn-primary">
-          Volver a reflexionar
-        </button>
-      </div>
-    `;
-
-    document.getElementById("reflexion-reiniciar").addEventListener("click", () => {
-      pasoActualReflexion = 0;
-      respuestasReflexion = [];
-      renderReflexion();
-    });
-  }
-}
-
-function avanzarReflexion(pregunta, respuesta) {
-  respuestasReflexion.push({ pregunta, respuesta });
-  pasoActualReflexion++;
-  renderReflexion();
-}
-
-document.addEventListener("DOMContentLoaded", renderReflexion);
+let ordenActual = [3, 1, 5, 2, 4];
 
 let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
   currentIndex: 0,
@@ -304,9 +225,6 @@ function submitQuiz(item) {
       alert(`Obtuviste ${ok}/12 (${pct}%). Necesitas mínimo 80%. Puedes intentarlo de nuevo.`);
       selectedAnswers = {};
       renderStage();
-    {pagesHtml}
-    {bodyHtml}
-    {renderExtra(item.id)}`;
     }
     return;
   }
@@ -331,9 +249,6 @@ function submitQuiz(item) {
       alert(`Obtuviste ${ok}/5. Te queda 1 intento antes de regresar a repasar el material.`);
       selectedAnswers = {};
       renderStage();
-      {pagesHtml}
-    {bodyHtml}
-    {renderExtra(item.id)}`;
     }
   }
 }
@@ -390,62 +305,17 @@ function renderSidebarAndProgress() {
 
   const pct = Math.round((state.completed.length / PLAN_DAYS.length) * 100);
   document.getElementById("progress-fill").style.width = `${pct}%`;
-  document.getElementById
+  document.getElementById("progress-text").textContent = `${pct}% completado`;
+  document.getElementById("step-indicator").textContent = `Semana ${activeDay.week} · Día ${activeDay.day} de 20`;
+  document.getElementById("btn-prev").disabled = state.currentIndex === 0;
+  document.getElementById("btn-next").disabled = (activeDay.type === "quiz" || activeDay.type === "final") && !state.completed.includes(activeDay.id);
+}
 
-// ==========================================
-// ACTIVIDADES EXTRA INTEGRADAS POR DÍA
-// ==========================================
-const EXTRA_ACTIVITIES = {
-  d4: {
-    type: "mini-quiz",
-    title: "Quiz rápido del SGI (5 preguntas)",
-    questions: [
-      { q: "¿Qué es una acción de mejora?", opts: ["a. Acción de mitigar las causas de una no conformidad u otra situación potencial no deseada.", "b. Acción de eliminar la causa de una no conformidad y evitar que vuelva a ocurrir.", "c. Acción para mejorar y aprovechar las oportunidades presentes que permita fortalecer los procesos y mejores resultados."], c: 2 },
-      { q: "¿Qué es el SGI?", opts: ["a. Una herramienta que nos ayuda a centralizar los procesos para lograr la mejora continua.", "b. Una herramienta que nos ha permitido descentralizar los procesos para que cada uno sea independiente.", "c. Una herramienta exclusiva para el uso administrativo orientada principalmente a la gestión de recursos."], c: 0 },
-      { q: "¿En qué normas contamos con certificación?", opts: ["a. ISO 9001, ISO 31000, ISO 27001, GMD, ISO 45001", "b. ISO 9001, PCI DSS, ISO 27001, ISO 45001", "c. ISO 9001, ISO 19011, ISO 27001, COPC GMD ISO 45001"], c: 1 },
-      { q: "¿Cuál es la importancia del SGI?", opts: ["a. Garantizar que los procesos logren los resultados esperados y adopten las mejores prácticas del mercado, facilitando cumplir con regulaciones legales y mejorar continuamente.", "b. Solo mejorar los procesos internos.", "c. Reducir costos y adoptar un modelo de excelencia supervisado por múltiples faros para cada sistema."], c: 0 },
-      { q: "¿Cómo puedes contribuir a la mejora continua del SGI?", opts: ["a. Aplicar de forma nula o parcial las mejores prácticas documentadas en el proceso.", "b. Ignorando tus responsabilidades asignadas dentro del sistema.", "c. Participando activamente en el cumplimiento de los procesos e identificando oportunidades de mejora para la organización."], c: 2 }
-    ]
-  },
-  d10: {
-    type: "casos",
-    title: "Práctica: Clasifica el tipo de error",
-    items: [
-      { caso: "1. El usuario no recibe información correcta durante la interacción.", opts: ["Error No Crítico", "Error Crítico de Usuario", "Error Crítico de Negocio"], c: 1, ok: "¡Muy bien! Es Crítico de Usuario porque afecta directamente la experiencia y solución del usuario final.", err: "Ojo: al entregar información incorrecta, se impacta directamente al usuario final (Error Crítico de Usuario)." },
-      { caso: "2. El Creador de Experiencia no escala de manera correcta el caso, así que el usuario recibirá respuesta después de que Back Office reclasifique la gestión.", opts: ["Error No Crítico", "Error Crítico de Usuario", "Error Crítico de Negocio"], c: 2, ok: "¡Muy bien! Es Crítico de Negocio dado que la operación deberá asumir un reproceso adicional que se pudo evitar.", err: "Revisa el impacto: aquí se genera un reproceso operativo para Back Office (Error Crítico de Negocio)." },
-      { caso: "3. El Creador de Experiencia saluda de forma muy amable, pero 5 segundos después del tiempo que pide el cliente corporativo.", opts: ["Error No Crítico", "Error Crítico de Usuario", "Error Crítico de Negocio"], c: 0, ok: "¡Muy bien! Es un Error No Crítico. Debemos cuidar este indicador para evitar que escale a un problema mayor.", err: "No vuelve defectuosa toda la transacción; al ser un tema de oportunidad en el saludo, es un Error No Crítico." },
-      { caso: "4. El Creador de Experiencia no proyecta disposición ni interés para atender la solicitud del usuario.", opts: ["Error No Crítico", "Error Crítico de Usuario", "Error Crítico de Negocio"], c: 1, ok: "¡Muy bien! Es fundamental garantizar que los creadores proyecten disponibilidad y respeto hacia nuestros usuarios.", err: "La falta de disposición afecta directamente la experiencia del usuario final (Error Crítico de Usuario)." }
-    ]
-  },
-  d12: {
-    type: "orden",
-    title: "Práctica: Ordena los 5 pasos de una calibración exitosa",
-    pasos: [
-      { id: 1, texto: "Seleccionar un número impar de interacciones (máx. 24 h de antigüedad) y enviar la citación mínimo 3 días hábiles antes." },
-      { id: 2, texto: "Evaluar previamente todas las interacciones en el formato PASA / NO PASA y enviarlo máximo 24 h hábiles antes de la sesión." },
-      { id: 3, texto: "Ingresar 5 min antes, verificar quórum (tolerancia 10 min), socializar diferencias y llegar a un consenso." },
-      { id: 4, texto: "Cerrar el espacio definiendo acuerdos, pendientes y responsables con todos los asistentes." },
-      { id: 5, texto: "Dentro de las 24 h hábiles siguientes: diligenciar asistencia, informe PASA / NO PASA y publicar el acta en red." }
-    ]
-  },
-  d15: {
-    type: "checklist",
-    title: "Checklist de 8 puntos: Informe de Causa Raíz",
-    items: [
-      "Objetivo: Define claramente el propósito del informe y el indicador o situación a analizar.",
-      "Muestra: Incluye el total de la muestra evaluada tanto en porcentaje (%) como en cantidad.",
-      "Contexto: Explica brevemente el panorama general, periodo evaluado y alcance del análisis.",
-      "Hallazgos: Presenta los datos clave y las tendencias identificadas de forma objetiva.",
-      "Análisis cualitativo: Profundiza en el porqué de los hallazgos (más allá de los números).",
-      "Conclusión: Resume de manera concreta la causa raíz principal identificada.",
-      "Propuesta: Plantea acciones viables, responsables y propuestas tecnológicas en la medida de lo posible.",
-      "Imagen corporativa: Verifica el uso de logos y colores corporativos acordes a Emtelco y al cliente."
-    ]
-  }
-};
-
-let extraAnswers = {};
-let ordenActual = [3, 1, 5, 2, 4];
+function jumpWeek(w) {
+  const firstIdx = PLAN_DAYS.findIndex(d => d.week === w);
+  const maxUnlocked = Math.min(PLAN_DAYS.length - 1, state.completed.length);
+  if (firstIdx <= maxUnlocked) selectDay(firstIdx);
+}
 
 function renderExtra(dayId) {
   const extra = EXTRA_ACTIVITIES[dayId];
@@ -504,7 +374,7 @@ function renderExtra(dayId) {
     return `
       <div class="placeholder-box" style="margin-top:20px; text-align:left;">
         <h3 style="margin-bottom:12px;">${extra.title}</h3>
-        ${extra.items.map((txt, i) => `
+        ${extra.items.map(txt => `
           <label style="display:flex; gap:10px; align-items:flex-start; margin-bottom:10px; cursor:pointer;">
             <input type="checkbox" style="margin-top:4px;">
             <span>${txt}</span>
@@ -537,9 +407,6 @@ function moverPaso(idx, dir) {
   if (nuevo < 0 || nuevo >= ordenActual.length) return;
   [ordenActual[idx], ordenActual[nuevo]] = [ordenActual[nuevo], ordenActual[idx]];
   renderStage();
-  {pagesHtml}
-    {bodyHtml}
-    {renderExtra(item.id)}`;
 }
 
 function validarOrden() {
@@ -549,6 +416,70 @@ function validarOrden() {
     ? "¡Misión cumplida! Dominas la secuencia oficial de una calibración exitosa."
     : "Revisa el orden de la línea de tiempo (Antes → Durante → Después) e inténtalo de nuevo.";
   fb.style.color = ok ? "var(--green)" : "#ff6b6b";
+}
+
+function renderStage() {
+  const item = PLAN_DAYS[state.currentIndex];
+  const stage = document.getElementById("stage-content");
+
+  let bodyHtml = "";
+  if (item.type === "video") {
+    bodyHtml = `
+      <div class="media-frame">
+        <video controls src="${item.asset}"></video>
+        <div class="placeholder-box">
+          Cuando tengas el archivo listo en Flow o Canva, guárdalo aquí:<br>
+          <code>${item.asset}</code>
+        </div>
+      </div>`;
+  } else if (item.type === "image") {
+    bodyHtml = `
+      <div class="media-frame">
+        <img src="${item.asset}" alt="${item.title}" onerror="this.style.display='none'">
+        <div class="placeholder-box">
+          Guarda tu infografía o imagen en:<br>
+          <code>${item.asset}</code>
+          ${item.doc ? `<br><br>Documento descargable: <code>${item.doc}</code>` : ""}
+        </div>
+      </div>`;
+  } else if (item.type === "quiz" || item.type === "final") {
+    const doneFinal = item.type === "final" && state.completed.includes(item.id);
+    if (doneFinal) {
+      bodyHtml = `
+        <div class="placeholder-box">
+          <h3 style="color:var(--green); margin-bottom:10px;">¡Misión completada, ${state.studentName}!</h3>
+          <p style="margin-bottom:16px;">Aprobaste la certificación final de EDX GO.</p>
+          <button class="btn-primary" onclick="downloadPDF()">Descargar Certificado PDF</button>
+          <button class="btn-secondary" style="margin-left:8px;" onclick="downloadExcel()">Descargar Reporte Excel</button>
+        </div>`;
+    } else {
+      bodyHtml = `
+        ${item.type === "final" ? `<input id="student-name" type="text" placeholder="Escribe tu nombre completo" value="${state.studentName || ""}" style="padding:10px;border-radius:8px;border:1px solid var(--border);background:#070b18;color:#fff;">` : `<p class="subtitle">Intentos fallidos actuales: <strong>${state.attempts[item.id] || 0} / 2</strong> (Mínimo 4/5 para aprobar).</p>`}
+        <div class="quiz-box">
+          ${item.questions.map((q, qIdx) => `
+            <div class="q-card">
+              <p>${q.q}</p>
+              ${q.opts.map((opt, oIdx) => `<div class="q-opt" onclick="pickOption(${qIdx}, ${oIdx}, this)">${opt}</div>`).join("")}
+            </div>`).join("")}
+        </div>
+        <button class="btn-primary" style="width:fit-content;" onclick='submitQuiz(PLAN_DAYS[${state.currentIndex}])'>Validar respuestas</button>`;
+    }
+  }
+
+  const pagesHtml = item.pages ? `<div class="book-pages">${item.pages.map(p => `<div class="book-page"><h4>${p.t}</h4><p>${p.d}</p></div>`).join("")}</div>` : "";
+
+  stage.innerHTML = `
+    <span class="tag">SEMANA ${item.week} · DÍA ${item.day} · ${item.duration}</span>
+    <h2>${item.title}</h2>
+    <p class="subtitle"><strong>${item.topic}:</strong> ${item.summary}</p>
+    ${pagesHtml}
+    ${bodyHtml}
+    ${renderExtra(item.id)}`;
+}
+
+function render() {
+  renderSidebarAndProgress();
+  renderStage();
 }
 
 document.addEventListener("DOMContentLoaded", render);
