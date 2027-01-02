@@ -212,3 +212,93 @@ button { font-family: inherit; }
 .btn-secondary:disabled { opacity: 0.35; cursor: not-allowed; }
 .btn-ghost { background: rgba(0,210,255,0.1); color: var(--cyan); border: 1px solid var(--border); }
 .btn-reset { background: rgba(255,92,114,0.15); color: var(--danger); font-size: 0.82rem; padding: 8px 12px; }
+
+.reflexion-card {
+  background: rgba(13, 27, 62, 0.85);
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  border-radius: 16px;
+  padding: 24px;
+  color: #eaf6ff;
+  max-width: 760px;
+  margin: 24px auto;
+}
+.reflexion-intro {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-bottom: 16px;
+}
+.reflexion-progreso {
+  display: inline-block;
+  background: rgba(0, 212, 255, 0.15);
+  color: #00d4ff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+.reflexion-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+}
+.reflexion-btn-opcion {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  color: #eaf6ff;
+  padding: 12px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.reflexion-btn-opcion:hover {
+  background: rgba(0, 212, 255, 0.18);
+  border-color: #00d4ff;
+}
+.reflexion-custom {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reflexion-custom textarea {
+  width: 100%;
+  min-height: 70px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  background: rgba(7, 16, 38, 0.9);
+  color: #eaf6ff;
+  padding: 10px;
+  font-family: inherit;
+  resize: vertical;
+}
+.reflexion-btn-primary {
+  align-self: flex-end;
+  background: #00d4ff;
+  color: #071026;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.reflexion-resumen-lista {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+.reflexion-resumen-lista li {
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid #00d4ff;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.reflexion-cierre {
+  background: rgba(0, 230, 150, 0.12);
+  border: 1px solid rgba(0, 230, 150, 0.4);
+  padding: 14px;
+  border-radius: 10px;
+  margin-top: 16px;
+}
